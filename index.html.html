@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool History Stuff</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0a0a; --surface: #111111; --surface2: #1a1a1a;
+    --border: #222222; --border2: #2e2e2e;
+    --text: #f0f0f0; --muted: #666666; --faint: #333333; --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 2.5rem; height: 64px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px); z-index: 100;
+  }
+  .logo { font-size: 15px; font-weight: 700; letter-spacing: -0.03em; color: var(--white); }
+  .logo span { color: var(--muted); font-weight: 300; }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .nav-right button {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); background: none; border: none; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: color 0.2s;
+  }
+  .nav-right button:hover { color: var(--white); }
+  .new-btn {
+    color: var(--white) !important; border: 1px solid var(--border2) !important;
+    padding: 7px 16px; border-radius: 4px; transition: background 0.2s, border-color 0.2s !important;
+  }
+  .new-btn:hover { background: var(--white) !important; color: var(--bg) !important; border-color: var(--white) !important; }
+  .search-wrap { position: relative; display: flex; align-items: center; }
+  .search-wrap svg { position: absolute; left: 10px; color: var(--muted); pointer-events: none; }
+  #search-input {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text); font-family: 'Poppins', sans-serif; font-size: 12px;
+    padding: 7px 12px 7px 32px; border-radius: 4px; outline: none;
+    width: 200px; transition: border-color 0.2s, width 0.3s;
+  }
+  #search-input:focus { border-color: var(--muted); width: 260px; }
+  #search-input::placeholder { color: var(--faint); }
+
+  .carousel-section { padding: 2.5rem 0 2rem; }
+  .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 2.5rem; margin-bottom: 1.5rem; }
+  .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .arrow-group { display: flex; gap: 8px; align-items: center; }
+  .arr-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border2);
+    background: var(--surface); color: var(--white); cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    user-select: none; font-family: monospace;
+  }
+  .arr-btn:hover { background: var(--white); color: var(--bg); border-color: var(--white); }
+  .arr-btn:active { transform: scale(0.95); }
+
+  .carousel-outer { overflow: hidden; padding: 0 2.5rem; cursor: grab; }
+  .carousel-outer:active { cursor: grabbing; }
+  .carousel-track { display: flex; gap: 16px; transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94); will-change: transform; }
+
+  .card {
+    flex: 0 0 300px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; cursor: pointer;
+    transition: border-color 0.25s, transform 0.25s; display: flex; flex-direction: column;
+  }
+  .card:hover { border-color: #444; transform: translateY(-3px); }
+  .card.featured { flex: 0 0 420px; }
+
+  .card-thumb {
+    background: var(--surface2); width: 100%; height: 200px; position: relative;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .card.featured .card-thumb { height: 260px; }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1); display: block; transition: transform 0.4s; }
+  .card:hover .card-thumb img { transform: scale(1.04); }
+  .card-thumb .no-img { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); }
+  .card-thumb .feat-badge {
+    position: absolute; top: 14px; left: 14px; background: var(--white); color: var(--bg);
+    font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .card-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--white); line-height: 1.35; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .card.featured .card-title { font-size: 20px; }
+  .card-excerpt { font-size: 12px; color: var(--muted); line-height: 1.7; font-weight: 300; flex: 1; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .card-date { font-size: 10px; font-weight: 500; color: var(--faint); letter-spacing: 0.05em; }
+  .card-link { font-size: 11px; font-weight: 600; color: var(--white); letter-spacing: 0.05em; }
+
+  .scroll-dots { display: flex; gap: 6px; padding: 1.25rem 2.5rem 0; align-items: center; }
+  .dot { height: 2px; border-radius: 1px; transition: width 0.3s, background 0.3s; }
+  .dot.active { width: 24px; background: var(--white); }
+  .dot.inactive { width: 8px; background: var(--faint); }
+
+  #search-count { padding: 0.75rem 2.5rem 0; font-size: 11px; color: var(--muted); display: none; }
+  .no-results { text-align: center; padding: 5rem 2rem; color: var(--faint); font-size: 14px; font-weight: 300; display: none; }
+
+  #article-view { display: none; }
+  #article-view.active { display: block; }
+  #home-view.hidden { display: none; }
+
+  .article-back-bar { padding: 1.5rem 2.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .back-btn {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); background: none; border: none; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--white); }
+  .article-page { max-width: 720px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+  .article-page .a-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .article-page h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; color: var(--white); margin-bottom: 1rem; }
+  .article-page .a-meta { font-size: 11px; color: var(--faint); font-weight: 500; letter-spacing: 0.05em; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+  .article-page img { width: 100%; max-height: 500px; object-fit: cover; filter: grayscale(100%) contrast(1.1); display: block; margin-bottom: 2.5rem; border-radius: 8px; }
+  .no-img-block { width: 100%; height: 280px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); margin-bottom: 2.5rem; border-radius: 8px; }
+  .article-body p { font-size: 17px; line-height: 1.9; color: #b0b0b0; font-weight: 300; margin-bottom: 1.5rem; }
+  .article-body p:first-child { color: var(--text); font-weight: 400; font-size: 19px; }
+  .article-divider { text-align: center; color: var(--faint); letter-spacing: 0.5rem; font-size: 12px; padding: 2rem 0; }
+
+  #add-form-section { display: none; padding: 3rem 2.5rem 5rem; max-width: 800px; margin: 0 auto; }
+  #add-form-section h2 { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.04em; margin-bottom: 0.5rem; }
+  .form-sub { font-size: 13px; color: var(--muted); font-weight: 300; margin-bottom: 2.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; background: var(--surface); border: 1px solid var(--border2);
+    color: var(--text); font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 300;
+    padding: 12px 16px; outline: none; border-radius: 6px; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: #555; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--faint); }
+  .form-group textarea { min-height: 220px; resize: vertical; line-height: 1.7; }
+  .submit-btn {
+    background: var(--white); color: var(--bg); border: none; padding: 14px 32px;
+    font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 6px;
+    transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: #d0d0d0; }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  footer span { font-size: 11px; color: var(--faint); font-weight: 300; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Cool History Stuff <span>/ unsolicited dispatches from the past</span></div>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search-input" placeholder="Search articles…" oninput="handleSearch()">
+    </div>
+    <button class="new-btn" onclick="showAddForm()">+ New Rant</button>
+  </div>
+</nav>
+
+<div id="home-view">
+  <section class="carousel-section">
+    <div class="section-header">
+      <span class="section-label">Latest Dispatches</span>
+      <div class="arrow-group">
+        <button class="arr-btn" id="prev-btn" onclick="scrollCarousel(-1)" aria-label="Previous">&#8592;</button>
+        <button class="arr-btn" id="next-btn" onclick="scrollCarousel(1)" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+    <div class="carousel-outer" id="carousel-outer">
+      <div class="carousel-track" id="carousel-track"></div>
+    </div>
+    <div class="scroll-dots" id="scroll-dots"></div>
+    <div id="search-count"></div>
+    <div class="no-results" id="no-results">No articles found. Try a different search.</div>
+  </section>
+
+  <div id="add-form-section">
+    <h2>File a New Dispatch</h2>
+    <p class="form-sub">Got a history rant? Let's get it on the record.</p>
+    <div class="form-row">
+      <div class="form-group"><label>Title *</label><input type="text" id="f-title" placeholder="What is your rant about?"></div>
+      <div class="form-group"><label>Category</label><input type="text" id="f-kicker" placeholder="e.g. Ancient Rome, WWI…"></div>
+    </div>
+    <div class="form-group"><label>Image URL (optional)</label><input type="text" id="f-image" placeholder="https://… paste any image link"></div>
+    <div class="form-group"><label>Excerpt *</label><input type="text" id="f-excerpt" placeholder="One or two sentences to hook the reader"></div>
+    <div class="form-group"><label>Full Article *</label><textarea id="f-body" placeholder="Let it rip. Use blank lines to separate paragraphs."></textarea></div>
+    <button class="submit-btn" onclick="submitArticle()">Publish to the Record</button>
+  </div>
+</div>
+
+<div id="article-view">
+  <div class="article-back-bar">
+    <button class="back-btn" onclick="showHome()">&#8592; Back to Archives</button>
+    <span style="font-size:11px;color:#333;">Cool History Stuff</span>
+  </div>
+  <div class="article-page" id="article-content"></div>
+</div>
+
+<footer>
+  <span>Cool History Stuff &middot; Est. 2025</span>
+  <span>All opinions historically grounded</span>
+</footer>
+
+<script>
+let articles = [
+  {
+    id:1, title:"The Roman Empire Did Not 'Fall' \u2014 It Ghosted Us",
+    kicker:"Ancient Rome", date:"May 2025", image:"",
+    excerpt:"Edward Gibbon started it and historians never recovered. The \u2018fall\u2019 of Rome is one of history\u2019s great misframings \u2014 and it\u2019s time we talked about it.",
+    body:"Edward Gibbon published the first volume of The Decline and Fall of the Roman Empire in 1776, the same year a bunch of colonists decided they\u2019d had enough of being Roman-adjacent. Coincidence? Probably. But the damage was done.\n\nHere is the actual history: Rome didn\u2019t fall like a building collapses. It transformed. The Western court moved, the bureaucracy shifted, the army went local \u2014 but the Eastern half kept going for another thousand years as Byzantium, which is its own extraordinary story that gets criminally ignored in most Western curricula.\n\nThe city of Rome itself never got wiped off the map. In 476 AD, when the barbarian Odoacer deposed Romulus Augustulus \u2014 the guy we\u2019ve arbitrarily decided was the \u201clast emperor\u201d \u2014 people living in Rome had no idea history had just ended. They were just having a Thursday.\n\nWhat actually happened was a long, messy, deeply interesting process of transformation. Germanic leaders adopted Roman titles, Latin persisted in law and religion, Roman roads kept being used because nobody had invented anything better. The Church, arguably the most Roman institution of all, survived and thrived.\n\nSo next time someone says Rome \u201cfell,\u201d ask them: fell into what, exactly? Because from where the Byzantines were sitting, they were still very much Rome until 1453."
+  },
+  {
+    id:2, title:"Napoleon Was 5\u20197\u201d. This Is Not A Controversy.",
+    kicker:"Myth-Busting", date:"April 2025", image:"",
+    excerpt:"The most persistent lie in popular history isn\u2019t about wars or empires. It\u2019s about a man\u2019s height. Let\u2019s end this.",
+    body:"Napoleon Bonaparte stood approximately 5 feet 7 inches tall in modern measurements. This made him slightly above average height for a French man of his era. There is no serious historical dispute about this.\n\nSo where did the \u201cshort Napoleon\u201d myth come from? Three sources, and they\u2019re all embarrassing.\n\nFirst: unit confusion. Napoleon\u2019s height was recorded as 5\u20192\u201d in French units \u2014 but the French inch (pouce) was longer than the British inch. British commentators, already predisposed to mock their greatest enemy, took the number at face value and ran with it.\n\nSecond: his nickname. Napoleon\u2019s Imperial Guard had a height requirement, and the shorter soldiers who followed him around were nicknamed \u201cthe little corporal\u201d \u2014 a term of affection that got misattributed to Napoleon himself.\n\nThird: British propaganda. James Gillray and other caricaturists drew Napoleon as comically small to make him look ridiculous. It worked so well that two centuries of comedians are still repeating the joke.\n\nThe cruel irony is that Napoleon was probably taller than several British leaders of his era. But \u201cNapoleon was completely average height\u201d doesn\u2019t sell quite as many cartoons, does it."
+  },
+  {
+    id:3, title:"The Victorian Era Was Deeply, Magnificently Unhinged",
+    kicker:"Victorian Britain", date:"March 2025", image:"",
+    excerpt:"We romanticise it as an age of restraint and propriety. In reality, the Victorians were spectacularly weird, and the historical record proves it.",
+    body:"The Victorian era \u2014 roughly 1837 to 1901 \u2014 gets portrayed in fiction as buttoned-up, repressed, and deeply boring. Corsets, rigid social hierarchies, and speaking only when spoken to.\n\nThe Victorians were, in fact, completely feral.\n\nThey were obsessed with death in a way that makes modern true-crime culture look restrained. Mourning jewellery made from the hair of deceased relatives was fashionable. Photographs of the dead, posed as if sleeping, were treasured family keepsakes. Queen Victoria herself slept next to a cast of her dead husband Albert\u2019s hand for forty years.\n\nThey held s\u00e9ances constantly. Every drawing room in England, it seemed, was regularly filling up with table-knockers and spirit mediums. This was not fringe behaviour \u2014 Arthur Conan Doyle, creator of the world\u2019s most rational fictional character, was a devoted spiritualist.\n\nThey were also deeply, genuinely funny. Punch magazine was savage. Oscar Wilde existed. The Victorians invented the whoopee cushion equivalent of their era and sold it in shops.\n\nSo yes: structured, hierarchical, and obsessed with propriety on the surface. Absolutely losing it underneath. Sound familiar?"
+  },
+  {
+    id:4, title:"The Library of Alexandria: Stop Making It Weird",
+    kicker:"Ancient History", date:"February 2025", image:"",
+    excerpt:"It didn\u2019t burn in one catastrophic night. And no, it was not a singular tragedy that set humanity back a thousand years.",
+    body:"No event in ancient history gets more dramatic misrepresentation than the destruction of the Library of Alexandria. Every few months, someone posts a graphic online implying that if only Caesar hadn\u2019t burnt it down in 48 BC, we\u2019d have flying cars by now. Let\u2019s go through this carefully.\n\nFirst: it didn\u2019t burn in one dramatic night. The Library of Alexandria was an institution that declined over centuries. Julius Caesar\u2019s fire in 48 BC may have destroyed a warehouse of books near the harbour \u2014 not the main library. The main institution survived for at least another three hundred years before gradually losing royal support and funding.\n\nSecond: it didn\u2019t contain every book ever written. It was an extraordinary collection \u2014 perhaps 400,000 to 700,000 scrolls at its peak \u2014 but the ancient world was full of libraries. Rome had enormous libraries. Pergamon had a library so significant that Egypt allegedly banned papyrus exports to slow them down.\n\nThird: the \u201cknowledge lost forever\u201d framing ignores that ancient texts survived through multiple routes \u2014 Byzantine scholars, Islamic translation movements, monastery copyists. Much of what we have of Greek philosophy came back to Europe via Arabic translation.\n\nWas it a tragedy that the library declined? Yes. Was it history\u2019s greatest intellectual catastrophe? That\u2019s a much harder argument to make."
+  }
+];
+
+let nextId = 5;
+let currentOffset = 0;
+let cardW = 0;
+let visibleCount = 0;
+let totalCount = 0;
+let filteredArticles = null;
+
+function buildCarousel(list) {
+  const track = document.getElementById('carousel-track');
+  const dots = document.getElementById('scroll-dots');
+  const noResults = document.getElementById('no-results');
+  const sc = document.getElementById('search-count');
+
+  currentOffset = 0;
+  track.style.transform = 'translateX(0)';
+  totalCount = list ? list.length : 0;
+
+  if (!list || list.length === 0) {
+    track.innerHTML = '';
+    dots.innerHTML = '';
+    noResults.style.display = 'block';
+    sc.style.display = 'none';
+    return;
+  }
+
+  noResults.style.display = 'none';
+
+  track.innerHTML = list.map((a, i) => {
+    const isFeat = i === 0;
+    const img = a.image
+      ? `<img src="${a.image}" alt="" onerror="this.parentElement.innerHTML='<div class=no-img>No image</div>'">`
+      : '<div class="no-img">No image</div>';
+    return `<div class="card${isFeat?' featured':''}" onclick="openArticle(${a.id})">
+      <div class="card-thumb">${img}${isFeat?'<div class="feat-badge">Featured</div>':''}</div>
+      <div class="card-body">
+        <div class="card-tag">${a.kicker}</div>
+        <div class="card-title">${a.title}</div>
+        <div class="card-excerpt">${a.excerpt}</div>
+        <div class="card-footer"><span class="card-date">${a.date}</span><span class="card-link">Read &#8594;</span></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (filteredArticles !== null) {
+    sc.style.display = 'block';
+    sc.textContent = `${list.length} result${list.length!==1?'s':''} found`;
+  } else {
+    sc.style.display = 'none';
+  }
+
+  setTimeout(() => {
+    const first = track.querySelector('.card');
+    if (!first) return;
+    const gap = 16;
+    cardW = first.offsetWidth + gap;
+    const outerW = document.getElementById('carousel-outer').offsetWidth;
+    visibleCount = Math.max(1, Math.floor(outerW / cardW));
+    const dotCount = Math.max(1, totalCount - visibleCount + 1);
+    dots.innerHTML = Array.from({length: dotCount}, (_,i) =>
+      `<div class="dot ${i===0?'active':'inactive'}"></div>`
+    ).join('');
+    updateArrows();
+  }, 60);
+}
+
+function updateArrows() {
+  const max = Math.max(0, totalCount - visibleCount);
+  document.getElementById('prev-btn').style.opacity = currentOffset <= 0 ? '0.3' : '1';
+  document.getElementById('next-btn').style.opacity = currentOffset >= max ? '0.3' : '1';
+}
+
+function updateDots() {
+  document.querySelectorAll('#scroll-dots .dot').forEach((d,i) => {
+    d.className = 'dot ' + (i === currentOffset ? 'active' : 'inactive');
+  });
+}
+
+function scrollCarousel(dir) {
+  const max = Math.max(0, totalCount - visibleCount);
+  currentOffset = Math.max(0, Math.min(max, currentOffset + dir));
+  document.getElementById('carousel-track').style.transform = `translateX(-${currentOffset * cardW}px)`;
+  updateDots();
+  updateArrows();
+}
+
+(function() {
+  let startX = 0, startPx = 0, dragging = false;
+  const outer = document.getElementById('carousel-outer');
+  outer.addEventListener('mousedown', e => {
+    dragging = true; startX = e.clientX; startPx = currentOffset * (cardW || 320);
+    outer.classList.add('is-dragging');
+  });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const track = document.getElementById('carousel-track');
+    track.style.transition = 'none';
+    track.style.transform = `translateX(-${startPx + (startX - e.clientX)}px)`;
+  });
+  window.addEventListener('mouseup', e => {
+    if (!dragging) return;
+    dragging = false; outer.classList.remove('is-dragging');
+    const dx = startX - e.clientX;
+    const track = document.getElementById('carousel-track');
+    track.style.transition = 'transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94)';
+    const max = Math.max(0, totalCount - visibleCount);
+    currentOffset = Math.max(0, Math.min(max, currentOffset + Math.round(dx / (cardW || 320))));
+    track.style.transform = `translateX(-${currentOffset * cardW}px)`;
+    updateDots(); updateArrows();
+  });
+})();
+
+function handleSearch() {
+  const q = document.getElementById('search-input').value.toLowerCase().trim();
+  if (!q) { filteredArticles = null; buildCarousel(articles); return; }
+  filteredArticles = articles.filter(a =>
+    a.title.toLowerCase().includes(q) || a.kicker.toLowerCase().includes(q) ||
+    a.excerpt.toLowerCase().includes(q) || a.body.toLowerCase().includes(q)
+  );
+  buildCarousel(filteredArticles);
+}
+
+function openArticle(id) {
+  const a = articles.find(x => x.id === id);
+  if (!a) return;
+  const paras = a.body.trim().split(/\n\n+/).map(p => `<p>${p.trim()}</p>`).join('');
+  document.getElementById('article-content').innerHTML = `
+    <div class="a-tag">${a.kicker}</div>
+    <h1>${a.title}</h1>
+    <div class="a-meta">${a.date}</div>
+    ${a.image ? `<img src="${a.image}" alt="" onerror="this.outerHTML='<div class=no-img-block>No image provided</div>'">` : '<div class="no-img-block">No image provided</div>'}
+    <div class="article-body">${paras}</div>
+    <div class="article-divider">&mdash; &there4; &mdash;</div>`;
+  document.getElementById('home-view').classList.add('hidden');
+  document.getElementById('article-view').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.getElementById('home-view').classList.remove('hidden');
+  document.getElementById('article-view').classList.remove('active');
+  document.getElementById('add-form-section').style.display = 'none';
+  buildCarousel(filteredArticles !== null ? filteredArticles : articles);
+}
+
+function showAddForm() {
+  document.getElementById('home-view').classList.remove('hidden');
+  document.getElementById('article-view').classList.remove('active');
+  document.getElementById('add-form-section').style.display = 'block';
+  document.getElementById('add-form-section').scrollIntoView({behavior:'smooth'});
+}
+
+function submitArticle() {
+  const title = document.getElementById('f-title').value.trim();
+  const kicker = document.getElementById('f-kicker').value.trim() || 'Uncategorised';
+  const image = document.getElementById('f-image').value.trim();
+  const excerpt = document.getElementById('f-excerpt').value.trim();
+  const body = document.getElementById('f-body').value.trim();
+  if (!title || !excerpt || !body) { alert('Please fill in Title, Excerpt, and Article.'); return; }
+  const date = new Date().toLocaleDateString('en-GB', {month:'long', year:'numeric'});
+  articles.unshift({id: nextId++, title, kicker, date, image, excerpt, body});
+  ['f-title','f-kicker','f-image','f-excerpt','f-body'].forEach(id => document.getElementById(id).value = '');
+  filteredArticles = null;
+  document.getElementById('add-form-section').style.display = 'none';
+  buildCarousel(articles);
+  window.scrollTo(0, 0);
+}
+
+buildCarousel(articles);
+
+window.addEventListener('resize', () => {
+  const track = document.getElementById('carousel-track');
+  const first = track.querySelector('.card');
+  if (!first) return;
+  cardW = first.offsetWidth + 16;
+  const outerW = document.getElementById('carousel-outer').offsetWidth;
+  visibleCount = Math.max(1, Math.floor(outerW / cardW));
+  currentOffset = 0;
+  track.style.transform = 'translateX(0)';
+  updateArrows();
+});
+</script>
+</body>
+</html>
